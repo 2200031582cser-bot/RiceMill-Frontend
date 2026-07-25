@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../api";
 import Sidebar from "../components/Sidebar";
-
+const API_URL = import.meta.env.VITE_API_URL;
 function CompanyProfile() {
 
     const user = JSON.parse(
@@ -312,7 +312,7 @@ function CompanyProfile() {
 
                             <img
 
-                                src={`/${company.logoPath}`}
+                                src={`${API_URL}/${company.logoPath.replace(/^\/+/, "")}`}
 
                                 alt="Logo"
 
@@ -727,7 +727,7 @@ function CompanyProfile() {
                         company.signaturePath ?
 
                         <img
-                            src={`/${company.signaturePath}`}
+                            src={`${API_URL}/${company.signaturePath.replace(/^\/+/, "")}`}
                             alt="Signature"
                             className="w-full h-full object-contain"
                         />
@@ -839,7 +839,7 @@ function CompanyProfile() {
                         company.sealPath ?
 
                         <img
-                            src={`/${company.sealPath}`}
+                            src={`${API_URL}/${company.sealPath.replace(/^\/+/, "")}`}
                             alt="Seal"
                             className="w-full h-full object-contain"
                         />
