@@ -33,7 +33,7 @@ useState([]);
     try {
 
       const response = await api.get(
-  "/employee/user/${user.id}"
+  `/employee/user/${user.id}`
 );
 
       setEmployees(response.data);
@@ -51,7 +51,7 @@ useState([]);
   try {
 
     const response = await api.get(
-      "/attendance/user/${user.id}"
+      `/attendance/user/${user.id}`
     );
 
     setAttendanceList(response.data);
