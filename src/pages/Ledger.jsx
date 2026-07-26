@@ -62,9 +62,15 @@ function Ledger() {
 
     } catch (error) {
 
-      console.log(error);
+    console.log(error);
 
-    }
+    const message =
+        error.response?.data?.message ||
+        error.response?.data ||
+        "Failed to receive payment";
+
+    alert(message);
+}
 
   };
 
