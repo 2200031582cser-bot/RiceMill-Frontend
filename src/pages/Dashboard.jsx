@@ -20,6 +20,8 @@ function Dashboard() {
   );
 
   const [sales, setSales] = useState([]);
+  const [ledgerTransactions, setLedgerTransactions] =
+    useState([]);
   const [expenses, setExpenses] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [salary, setSalary] = useState([]);
@@ -57,6 +59,11 @@ useState(false);
         await api.get(
           `/sales/user/${user.id}`
         );
+
+      const ledgerTransactionResponse =
+    await api.get(
+        `/ledger-transaction/user/${user.id}`
+    );
 
       const expenseResponse =
         await api.get(
@@ -124,6 +131,10 @@ setLedger(
 ledgerResponse.data
 );
 
+setLedgerTransactions(
+    ledgerTransactionResponse.data
+);
+
 
 
 setPaddy(paddyResponse.data);
@@ -185,19 +196,27 @@ Number(item.amount || 0),
 
 );
 
-  const totalSalesRevenue =
+const initialSalePayments =
+    sales.reduce(
+        (sum, item) =>
+            sum + Number(item.amountReceived || 0),
+        0
+    );
 
-sales.reduce(
+const laterPayments =
+    ledgerTransactions
+        .filter(
+            (item) =>
+                item.particulars === "Payment Received"
+        )
+        .reduce(
+            (sum, item) =>
+                sum + Number(item.creditAmount || 0),
+            0
+        );
 
-(sum,item)=>
-
-sum +
-
-Number(item.amountReceived || 0),
-
-0
-
-);
+const totalSalesRevenue =
+    initialSalePayments + laterPayments;
 
 const totalRevenue =
 
