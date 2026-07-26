@@ -74,42 +74,42 @@ useState([]);
 
       const paddyResponse =
         await api.get(
-          "/paddy/user/${user.id}"
+          `/paddy/user/${user.id}`
         );
 
       const brokenRiceResponse =
         await api.get(
-          "/brokenrice/user/${user.id}"
+          `/brokenrice/user/${user.id}`
         );
 
       const expenseResponse =
         await api.get(
-          "/expense/user/${user.id}"
+          `/expense/user/${user.id}`
         );
 
       const employeeResponse =
         await api.get(
-          "/employee/user/${user.id}"
+          `/employee/user/${user.id}`
         );
 
       const attendanceResponse =
         await api.get(
-          "/attendance/user/${user.id}"
+          `/attendance/user/${user.id}`
         );
 
       const governmentResponse =
   await api.get(
-    "/government/user/${user.id}"
+    `/government/user/${user.id}`
   );
 
 const salaryResponse =
   await api.get(
-    "/salary/user/${user.id}"
+    `/salary/user/${user.id}`
   );
 
   const weighBridgeResponse =
 await api.get(
-"/weighbridge/user/${user.id}"
+`/weighbridge/user/${user.id}`
 );
 
 setWeighBridge(
