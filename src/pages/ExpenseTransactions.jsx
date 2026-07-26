@@ -26,7 +26,7 @@ function ExpenseTransactions() {
     console.log("USER =", user);
 
     const response = await api.get(
-      "/expense/user/${user.id}"
+      `/expense/user/${user.id}`
     );
 
     console.log("DATA =", response.data);
@@ -65,7 +65,7 @@ function ExpenseTransactions() {
 
       await await api.delete(
 
-        "/expense/${id}"
+        `/expense/${id}`
 
       );
 
