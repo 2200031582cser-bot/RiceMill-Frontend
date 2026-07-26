@@ -14,6 +14,20 @@ function InvoicePrint({
 
     const printRef = useRef(null);
 
+    const API_URL = import.meta.env.VITE_API_URL;
+
+const getImageUrl = (path) => {
+    if (!path) return "";
+
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+        return path;
+    }
+
+    const cleanPath = path.startsWith("/") ? path : `/${path}`;
+
+    return `${API_URL}${cleanPath}`;
+};
+
     const totalQty = items.reduce(
     (sum, item) => sum + Number(item.quantity || 0),
     0
@@ -131,12 +145,9 @@ const sgst = totalGST / 2;
                                     company.logoPath && (
 
                                         <img
-
-                                            src={`/${company.logoPath}`}
-
-                                            alt="logo"
-
-                                        />
+    src={getImageUrl(company.logoPath)}
+    alt="logo"
+/>
 
                                     )
 
@@ -960,12 +971,9 @@ minimumFractionDigits:2
                                         company.signaturePath && (
 
                                             <img
-
-                                                src={`/${company.signaturePath}`}
-
-                                                alt="Signature"
-
-                                            />
+    src={getImageUrl(company.signaturePath)}
+    alt="Signature"
+/>
 
                                         )
 
@@ -980,12 +988,9 @@ minimumFractionDigits:2
                                         company.sealPath && (
 
                                             <img
-
-                                                src={`/${company.sealPath}`}
-
-                                                alt="Seal"
-
-                                            />
+    src={getImageUrl(company.sealPath)}
+    alt="Seal"
+/>
 
                                         )
 
