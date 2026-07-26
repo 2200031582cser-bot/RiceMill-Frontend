@@ -7,6 +7,21 @@ import { numberToIndianWords } from "../utils/numberToIndianWords";
 function InvoiceModal({ invoiceId, onClose }) {
     const user = JSON.parse(localStorage.getItem("user"));
 
+    const API_URL = import.meta.env.VITE_API_URL;
+
+const getImageUrl = (path) => {
+    if (!path) return "";
+
+    // Already a complete URL
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+        return path;
+    }
+
+    const cleanPath = path.startsWith("/") ? path : `/${path}`;
+
+    return `${API_URL}${cleanPath}`;
+};
+
     const [loading, setLoading] = useState(true);
 
     const [printMode, setPrintMode] = useState(false);
@@ -401,14 +416,10 @@ const handleItemChange = (index, field, value) => {
                                 company.logoPath && (
 
                                     <img
-
-                                        src={`/${company.logoPath}`}
-
-                                        alt="Logo"
-
-                                        className="w-28 h-28 object-contain border rounded-xl"
-
-                                    />
+    src={getImageUrl(company.logoPath)}
+    alt="Logo"
+    className="w-28 h-28 object-contain border rounded-xl"
+/>
 
                                 )
 
@@ -1217,14 +1228,10 @@ HSN and GST values are preserved for every invoice item.
                                 company.signaturePath && (
 
                                     <img
-
-                                        src={`/${company.signaturePath}`}
-
-                                        alt="Signature"
-
-                                        className="h-20 mx-auto object-contain"
-
-                                    />
+    src={getImageUrl(company.signaturePath)}
+    alt="Signature"
+    className="h-20 mx-auto object-contain"
+/>
 
                                 )
 
