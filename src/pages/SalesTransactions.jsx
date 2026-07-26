@@ -31,7 +31,7 @@ const [invoiceMap, setInvoiceMap] = useState({});
     try {
 
         const response = await api.get(
-            "/sales/user/${user.id}"
+            `/sales/user/${user.id}`
         );
 
         const sales = response.data;
@@ -46,7 +46,7 @@ for (const record of sales) {
 
         const invoiceResponse = await api.get(
 
-            "/invoice/sale/${record.sale.id}"
+            `/invoice/sale/${record.sale.id}`
 
         );
 
