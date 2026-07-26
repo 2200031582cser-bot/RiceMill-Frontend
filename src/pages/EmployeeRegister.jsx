@@ -38,7 +38,7 @@ function EmployeeRegister() {
 
       const response =
         await api.get(
-          "/employee/user/${user.id}"
+          `/employee/user/${user.id}`
         );
 
       setEmployees(
