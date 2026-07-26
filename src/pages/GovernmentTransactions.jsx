@@ -41,7 +41,7 @@ useState("");
 
       const response =
   await api.get(
-    "/government/user/${user.id}"
+    `/government/user/${user.id}`
   );
 
 setLedger(response.data);
