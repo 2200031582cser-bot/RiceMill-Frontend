@@ -27,7 +27,7 @@ function Ledger() {
     try {
 
       const response = await api.get(
-        "/ledger-transaction/${ledger.id}"
+        `/ledger-transaction/${ledger.id}`
       );
 
       setTransactions(response.data);
@@ -47,7 +47,7 @@ function Ledger() {
     try {
 
       await api.put(
-        "/ledger/receive-payment/${selectedLedger.id}",
+        `/ledger/receive-payment/${selectedLedger.id}`,
         {
           paymentAmount: Number(paymentAmount)
         }
@@ -73,7 +73,7 @@ function Ledger() {
     try {
 
       const response = await api.get(
-        "/ledger/user/${user.id}"
+        `/ledger/user/${user.id}`
       );
 
       setLedger(response.data);
