@@ -32,6 +32,9 @@ function Analysis() {
   const [sales, setSales] =
     useState([]);
 
+  const [ledgerTransactions, setLedgerTransactions] =
+    useState([]);
+
   const [paddy, setPaddy] =
     useState([]);
 
@@ -71,6 +74,11 @@ useState([]);
 
       const salesResponse =
           await api.get("/sales");
+
+      const ledgerTransactionResponse =
+    await api.get(
+        `/ledger-transaction/user/${user.id}`
+    );
 
       const paddyResponse =
         await api.get(
@@ -138,6 +146,9 @@ weighBridgeResponse.data
 
 setSalaryData(
   salaryResponse.data
+);
+      setLedgerTransactions(
+    ledgerTransactionResponse.data
 );
 
     }
@@ -211,19 +222,34 @@ setSalaryData(
 
     // SALES REVENUE (Filtered)
 
+const filteredLedgerTransactions =
+    filterByDate(
+        ledgerTransactions,
+        "transactionDate"
+    );
+
+const laterPayments =
+    filteredLedgerTransactions
+        .filter(
+            (item) =>
+                item.particulars === "Payment Received"
+        )
+        .reduce(
+            (sum, item) =>
+                sum + Number(item.creditAmount || 0),
+            0
+        );
+
+const initialSalePayments =
+    filteredSales.reduce(
+        (sum, item) =>
+            sum + Number(item.amountReceived || 0),
+        0
+    );
+
 const totalSalesRevenue =
-
-filteredSales.reduce(
-
-(sum,item)=>
-
-sum +
-
-Number(item.amountReceived || 0),
-
-0
-
-);
+    initialSalePayments + laterPayments;
+  
 
 // WEIGH BRIDGE REVENUE (Filtered)
 
