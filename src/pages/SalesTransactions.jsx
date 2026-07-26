@@ -11,6 +11,7 @@ function SalesTransactions() {
 
     const [salesList, setSalesList] = useState([]);
 
+    const [ledger, setLedger] = useState([]);
     const [selectedProduct, setSelectedProduct] =
         useState("ALL");
 
@@ -74,11 +75,22 @@ for (const record of sales) {
 
 };
 
+const fetchLedger = async () => {
+    try {
+        const response = await api.get(
+            `/ledger/user/${user.id}`
+        );
+
+        setLedger(response.data);
+    } catch (error) {
+        console.log("Failed to fetch ledger:", error);
+    }
+};
+
     useEffect(() => {
-
-        fetchSales();
-
-    }, []);
+    fetchSales();
+    fetchLedger();
+}, []);
 
     /*
     ==============================
@@ -213,26 +225,29 @@ salesList.filter(record =>
 
         );
 
-    const totalReceived =
+    const initialReceived = filteredSales.reduce(
+    (sum, item) =>
+        sum + Number(item.sale.amountReceived || 0),
+    0
+);
 
-        filteredSales.reduce(
-
+const totalReceived =
+    selectedProduct === "ALL"
+        ? ledger.reduce(
             (sum, item) =>
-
-                sum +
-
-                Number(item.sale.amountReceived || 0),
-
+                sum + Number(item.amountReceived || 0),
             0
+        )
+        : initialReceived;
 
-        );
-
-    const totalDue =
-
-        totalSales -
-
-        totalReceived;
-
+const totalDue =
+    selectedProduct === "ALL"
+        ? ledger.reduce(
+            (sum, item) =>
+                sum + Number(item.dueAmount || 0),
+            0
+        )
+        : totalSales - initialReceived;
     return (
 
         <div className="page">
