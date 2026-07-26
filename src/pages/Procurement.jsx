@@ -100,7 +100,7 @@ function Procurement() {
 
     const response = await api.get(
 
-  "/paddy/user/${user.id}"
+  `/paddy/user/${user.id}`
 
 );
 
