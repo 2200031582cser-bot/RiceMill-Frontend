@@ -63,7 +63,7 @@ function Sales() {
 
             const response = await api.get(
 
-                "/sku/user/${user.id}"
+                `/sku/user/${user.id}`
 
             );
 
