@@ -46,7 +46,7 @@ function BrokenRice() {
 
       const response = await api.get(
 
-  "/brokenrice/user/${user.id}"
+  `/brokenrice/user/${user.id}`
 
 );
 
