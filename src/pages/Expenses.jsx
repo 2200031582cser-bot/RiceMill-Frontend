@@ -37,7 +37,7 @@ function Expenses() {
 
     const response =
       await api.get(
-        "/expense/user/${user.id}"
+        `/expense/user/${user.id}`
       );
 
     setExpenses(response.data);
