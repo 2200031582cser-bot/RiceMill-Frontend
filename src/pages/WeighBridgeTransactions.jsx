@@ -55,7 +55,7 @@ function WeighBridgeTransactions() {
 
       const response = await api.get(
 
-        "/weighbridge/user/${user.id}"
+        `/weighbridge/user/${user.id}`
 
       );
 
@@ -79,7 +79,7 @@ function WeighBridgeTransactions() {
 
       const response = await api.get(
 
-        "/weighbridge/payment/user/${user.id}"
+        `/weighbridge/payment/user/${user.id}`
 
       );
 
